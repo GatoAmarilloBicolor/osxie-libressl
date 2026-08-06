@@ -1,4 +1,4 @@
-project(darling-libressl)
+project(osxie-libressl)
 
 #
 # common settings
@@ -37,7 +37,7 @@ include_directories(BEFORE
 #
 # libcompat
 #
-add_darling_static_library(libressl_2_2_9_libcompat FAT SOURCES
+add_osxie_static_library(libressl_2_2_9_libcompat FAT SOURCES
 	# reallocarray sources
 	#
 	# we technically have reallocarray, but it's a private libmalloc function
@@ -58,7 +58,7 @@ set(DYLIB_INSTALL_NAME "/usr/lib/libcrypto.35.dylib")
 set(DYLIB_CURRENT_VERSION "36.0.0")
 set(DYLIB_COMPAT_VERSION "36.0.0")
 
-add_darling_library(crypto35
+add_osxie_library(crypto35
 	# assembly replacements
 	crypto/aes/aes_cbc.c
 	crypto/aes/aes_core.c
@@ -638,7 +638,7 @@ set(DYLIB_INSTALL_NAME "/usr/lib/libssl.35.dylib")
 set(DYLIB_CURRENT_VERSION "36.0.0")
 set(DYLIB_COMPAT_VERSION "36.0.0")
 
-add_darling_library(ssl35
+add_osxie_library(ssl35
 	ssl/bio_ssl.c
 	ssl/bs_ber.c
 	ssl/bs_cbb.c
@@ -706,7 +706,7 @@ set(DYLIB_INSTALL_NAME "/usr/lib/libtls.6.dylib")
 set(DYLIB_CURRENT_VERSION "7.0.0")
 set(DYLIB_COMPAT_VERSION "7.0.0")
 
-add_darling_library(tls6
+add_osxie_library(tls6
 	tls/tls_client.c
 	tls/tls_config.c
 	tls/tls_server.c
@@ -731,4 +731,4 @@ set_target_properties(tls6 PROPERTIES
 )
 
 # install everything
-install(TARGETS crypto35 ssl35 tls6 DESTINATION libexec/darling/usr/lib)
+install(TARGETS crypto35 ssl35 tls6 DESTINATION libexec/osxie/usr/lib)

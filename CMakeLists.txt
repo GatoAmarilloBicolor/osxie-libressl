@@ -1,4 +1,4 @@
-project(darling-libressl)
+project(osxie-libressl)
 
 # copied from Darling-libressl-2.8.3's `CMakeLists.txt`
 function(generate_exp in out)
@@ -55,7 +55,7 @@ include_directories(BEFORE
 #
 # libcompat
 #
-add_darling_static_library(libressl_2_6_5_libcompat FAT SOURCES
+add_osxie_static_library(libressl_2_6_5_libcompat FAT SOURCES
 	# freezero sources
 	crypto/compat/freezero.c
 
@@ -87,7 +87,7 @@ set(DYLIB_COMPAT_VERSION "43.0.0")
 # as mentioned before, SMALL_TIME_T needs to be defined on 32-bit and SIZEOF_TIME_T needs to be 4
 # to avoid recompiling a bunch of files unnecessarily, only include files here that actually use these definitions
 if (BUILD_TARGET_32BIT)
-	add_darling_object_library(crypto42_32 32BIT_ONLY
+	add_osxie_object_library(crypto42_32 32BIT_ONLY
 		crypto/asn1/a_time_tm.c
 	)
 
@@ -102,7 +102,7 @@ if (BUILD_TARGET_32BIT)
 endif ()
 
 if (BUILD_TARGET_64BIT)
-	add_darling_object_library(crypto42_64 64BIT_ONLY
+	add_osxie_object_library(crypto42_64 64BIT_ONLY
 		crypto/asn1/a_time_tm.c
 	)
 
@@ -676,7 +676,7 @@ if (BUILD_TARGET_64BIT)
 	)
 endif ()
 
-add_darling_library(crypto42
+add_osxie_library(crypto42
 	${crypto42_source}
 )
 
@@ -721,7 +721,7 @@ set(DYLIB_INSTALL_NAME "/usr/lib/libssl.44.dylib")
 set(DYLIB_CURRENT_VERSION "45.1.0")
 set(DYLIB_COMPAT_VERSION "45.0.0")
 
-add_darling_library(ssl44
+add_osxie_library(ssl44
 	ssl/bio_ssl.c
 	ssl/bs_ber.c
 	ssl/bs_cbb.c
@@ -790,7 +790,7 @@ set(DYLIB_INSTALL_NAME "/usr/lib/libssl.16.dylib")
 set(DYLIB_CURRENT_VERSION "17.1.0")
 set(DYLIB_COMPAT_VERSION "17.0.0")
 
-add_darling_library(tls16
+add_osxie_library(tls16
 	tls/tls_bio_cb.c
 	tls/tls_client.c
 	tls/tls_config.c
@@ -827,4 +827,4 @@ target_link_options(tls16 PRIVATE
 )
 
 # install everything
-install(TARGETS crypto42 ssl44 tls16 DESTINATION libexec/darling/usr/lib)
+install(TARGETS crypto42 ssl44 tls16 DESTINATION libexec/osxie/usr/lib)

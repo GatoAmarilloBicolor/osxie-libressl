@@ -1,4 +1,4 @@
-project(darling-libressl)
+project(osxie-libressl)
 
 # copied from Darling-libressl-2.8.3's `CMakeLists.txt`
 function(generate_exp in out)
@@ -55,7 +55,7 @@ include_directories(BEFORE
 #
 # libcompat
 #
-add_darling_static_library(libressl_2_5_5_libcompat FAT SOURCES
+add_osxie_static_library(libressl_2_5_5_libcompat FAT SOURCES
 	# reallocarray sources
 	#
 	# we technically have reallocarray, but it's a private libmalloc function
@@ -81,7 +81,7 @@ set(DYLIB_INSTALL_NAME "/usr/lib/libcrypto.41.dylib")
 set(DYLIB_CURRENT_VERSION "42.1.0")
 set(DYLIB_COMPAT_VERSION "42.0.0")
 
-add_darling_library(crypto41
+add_osxie_library(crypto41
 	# assembly replacements
 	crypto/aes/aes_cbc.c
 	crypto/aes/aes_core.c
@@ -674,7 +674,7 @@ set(DYLIB_INSTALL_NAME "/usr/lib/libssl.43.dylib")
 set(DYLIB_CURRENT_VERSION "44.2.0")
 set(DYLIB_COMPAT_VERSION "44.0.0")
 
-add_darling_library(ssl43
+add_osxie_library(ssl43
 	ssl/bio_ssl.c
 	ssl/bs_ber.c
 	ssl/bs_cbb.c
@@ -743,7 +743,7 @@ set(DYLIB_INSTALL_NAME "/usr/lib/libtls.15.dylib")
 set(DYLIB_CURRENT_VERSION "16.4.0")
 set(DYLIB_COMPAT_VERSION "16.0.0")
 
-add_darling_library(tls15
+add_osxie_library(tls15
 	tls/tls_bio_cb.c
 	tls/tls_client.c
 	tls/tls_config.c
@@ -780,4 +780,4 @@ target_link_options(tls15 PRIVATE
 )
 
 # install everything
-install(TARGETS crypto41 ssl43 tls15 DESTINATION libexec/darling/usr/lib)
+install(TARGETS crypto41 ssl43 tls15 DESTINATION libexec/osxie/usr/lib)

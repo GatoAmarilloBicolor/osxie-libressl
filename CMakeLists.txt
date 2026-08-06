@@ -1,4 +1,4 @@
-project(darling-libressl)
+project(osxie-libressl)
 
 # copied and modified from cmake_export_symbol.cmake
 function(generate_exp in out)
@@ -54,7 +54,7 @@ include_directories(BEFORE
 #
 # libcompat
 #
-add_darling_static_library(libressl_2_8_3_libcompat FAT SOURCES
+add_osxie_static_library(libressl_2_8_3_libcompat FAT SOURCES
 	# freezero sources
 	crypto/compat/freezero.c
 
@@ -86,7 +86,7 @@ set(DYLIB_COMPAT_VERSION "45.0.0")
 # as mentioned before, SMALL_TIME_T needs to be defined on 32-bit and SIZEOF_TIME_T needs to be 4
 # to avoid recompiling a bunch of files unnecessarily, only include files here that actually use these definitions
 if (BUILD_TARGET_32BIT)
-	add_darling_object_library(crypto44_32 32BIT_ONLY
+	add_osxie_object_library(crypto44_32 32BIT_ONLY
 		crypto/asn1/a_time_tm.c
 	)
 
@@ -101,7 +101,7 @@ if (BUILD_TARGET_32BIT)
 endif ()
 
 if (BUILD_TARGET_64BIT)
-	add_darling_object_library(crypto44_64 64BIT_ONLY
+	add_osxie_object_library(crypto44_64 64BIT_ONLY
 		crypto/asn1/a_time_tm.c
 	)
 
@@ -679,7 +679,7 @@ if (BUILD_TARGET_64BIT)
 	)
 endif ()
 
-add_darling_library(crypto44
+add_osxie_library(crypto44
 	${crypto44_source}
 )
 
@@ -724,7 +724,7 @@ set(DYLIB_INSTALL_NAME "/usr/lib/libssl.46.dylib")
 set(DYLIB_CURRENT_VERSION "47.1.0")
 set(DYLIB_COMPAT_VERSION "47.0.0")
 
-add_darling_library(ssl46
+add_osxie_library(ssl46
 	ssl/bio_ssl.c
 	ssl/bs_ber.c
 	ssl/bs_cbb.c
@@ -794,7 +794,7 @@ set(DYLIB_INSTALL_NAME "/usr/lib/libtls.18.dylib")
 set(DYLIB_CURRENT_VERSION "19.1.0")
 set(DYLIB_COMPAT_VERSION "19.0.0")
 
-add_darling_library(tls18
+add_osxie_library(tls18
 	tls/tls_bio_cb.c
 	tls/tls_client.c
 	tls/tls_config.c
@@ -835,7 +835,7 @@ target_link_options(tls18 PRIVATE
 # `openssl` command
 #
 
-add_darling_executable(openssl
+add_osxie_executable(openssl
 	apps/openssl/apps.c
 	apps/openssl/asn1pars.c
 	apps/openssl/ca.c
@@ -901,17 +901,17 @@ target_link_libraries(openssl
 )
 
 # install everything
-install(TARGETS crypto44 ssl46 tls18 DESTINATION libexec/darling/usr/lib)
-install(TARGETS openssl DESTINATION libexec/darling/usr/bin)
+install(TARGETS crypto44 ssl46 tls18 DESTINATION libexec/osxie/usr/lib)
+install(TARGETS openssl DESTINATION libexec/osxie/usr/bin)
 
-install(FILES apps/openssl/openssl.1 DESTINATION libexec/darling/usr/share/man/man1)
+install(FILES apps/openssl/openssl.1 DESTINATION libexec/osxie/usr/share/man/man1)
 
 # empty dir
-install(DIRECTORY DESTINATION libexec/darling/private/etc/ssl/certs)
+install(DIRECTORY DESTINATION libexec/osxie/private/etc/ssl/certs)
 install(
 	FILES
 		apps/openssl/cert.pem
 		apps/openssl/openssl.cnf
 		apps/openssl/x509v3.cnf
-	DESTINATION libexec/darling/private/etc/ssl
+	DESTINATION libexec/osxie/private/etc/ssl
 )
